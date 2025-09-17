@@ -38,7 +38,13 @@ const topMenuItems = [
 ];
 
 // 二级菜单配置（左侧）
-const sideMenuConfig: Record<string, any[]> = {
+interface MenuItemConfig {
+  key: string;
+  icon: React.ReactNode;
+  label: string;
+}
+
+const sideMenuConfig: Record<string, MenuItemConfig[]> = {
   dashboard: [
     {
       key: '/dashboard',
@@ -150,6 +156,13 @@ const MainLayout: React.FC = () => {
 
   // 获取当前的二级菜单
   const currentSideMenuItems = sideMenuConfig[currentTopMenu] || [];
+  
+  // 将MenuItemConfig转换为Ant Design MenuItemType
+  const menuItems = currentSideMenuItems.map(item => ({
+    key: item.key,
+    icon: item.icon,
+    label: item.label,
+  }));
 
   return (
     <Layout className="min-h-screen">
@@ -222,7 +235,7 @@ const MainLayout: React.FC = () => {
             theme="light"
             mode="inline"
             selectedKeys={[location.pathname]}
-            items={currentSideMenuItems}
+            items={menuItems}
             onClick={handleSideMenuClick}
             className="border-0"
             style={{ backgroundColor: 'transparent' }}
