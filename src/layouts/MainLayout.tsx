@@ -15,6 +15,7 @@ import {
 import { Layout, Menu, Button, theme, Dropdown, Avatar, Space } from 'antd';
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { useAuthStore, useAppStore } from '../stores';
+import { TabBreadcrumb } from '../components';
 
 const { Header, Sider, Content } = Layout;
 
@@ -243,17 +244,22 @@ const MainLayout: React.FC = () => {
         </Sider>
         
         {/* 主内容区域 */}
-        <Content
-          style={{
-            margin: '24px 16px',
-            padding: 24,
-            minHeight: 280,
-            background: colorBgContainer,
-            borderRadius: borderRadiusLG,
-          }}
-        >
-          <Outlet />
-        </Content>
+        <Layout>
+          {/* 标签页面包屑 */}
+          <TabBreadcrumb />
+          
+          <Content
+            style={{
+              margin: '0 16px 24px 16px',
+              padding: 24,
+              minHeight: 280,
+              background: colorBgContainer,
+              borderRadius: borderRadiusLG,
+            }}
+          >
+            <Outlet />
+          </Content>
+        </Layout>
       </Layout>
     </Layout>
   );

@@ -1,6 +1,9 @@
 import { useState, useCallback } from 'react';
 import { message } from 'antd';
 
+// 导出标签页管理 Hook
+export { useTabs } from './useTabs';
+
 interface UseAsyncOptions {
   onSuccess?: (data: any) => void;
   onError?: (error: Error) => void;

@@ -1,0 +1,83 @@
+.tab-breadcrumb {
+  padding: 8px 16px;
+  background: #fff;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 16px;
+}
+
+.page-tabs .ant-tabs-nav {
+  margin: 0;
+}
+
+.page-tabs .ant-tabs-tab {
+  margin: 0 2px !important;
+  padding: 4px 12px !important;
+  background: #fafafa;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px 4px 0 0;
+  transition: all 0.3s;
+}
+
+.page-tabs .ant-tabs-tab:hover {
+  background: #e6f7ff;
+  border-color: #91d5ff;
+}
+
+.page-tabs .ant-tabs-tab-active {
+  background: #fff !important;
+  border-color: #1890ff !important;
+  border-bottom-color: #fff !important;
+}
+
+.page-tabs .ant-tabs-tab .close-btn {
+  opacity: 0;
+  margin-left: 4px;
+  padding: 0;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s;
+}
+
+.page-tabs .ant-tabs-tab:hover .close-btn {
+  opacity: 1;
+}
+
+.page-tabs .ant-tabs-tab-active .close-btn {
+  opacity: 1;
+}
+
+.page-tabs .ant-tabs-tab .close-btn:hover {
+  background: rgba(255, 77, 79, 0.1);
+  color: #ff4d4f;
+}
+
+.page-tabs .ant-tabs-content-holder {
+  display: none;
+}
+
+.tab-item {
+  width: 100%;
+  height: 100%;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .tab-breadcrumb {
+    padding: 4px 8px;
+  }
+  
+  .page-tabs .ant-tabs-tab {
+    padding: 2px 8px !important;
+    font-size: 12px;
+  }
+  
+  .page-tabs .ant-tabs-tab .close-btn {
+    width: 14px;
+    height: 14px;
+    min-width: 14px;
+  }
+}
